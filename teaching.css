@@ -1,0 +1,60 @@
+/* ===========================================================
+   teaching.css: extras for the Teaching page only
+   (doodles + list styling). Link it AFTER pro.css.
+   =========================================================== */
+
+/* --- doodles pinned to the bottom corners, behind the panel --- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 12px;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom;
+}
+body::before {               /* dog reading in an armchair */
+  left: 16px;
+  width: 240px;
+  height: 214px;
+  background-image: url("doodle-dog.svg");
+}
+body::after {                /* bookshelf */
+  right: 20px;
+  width: 185px;
+  height: 240px;
+  background-image: url("doodle-shelf.svg");
+}
+nav, main { position: relative; z-index: 1; }
+
+@media (max-width: 1250px) {
+  body::before { width: 160px; height: 143px; }
+  body::after  { width: 120px; height: 156px; }
+}
+
+/* --- second title ("Teaching") gets breathing room above it --- */
+main .r-section + .page-title { margin-top: 48px; }
+main .page-title + .r-section { border-top: none; padding-top: 28px; }
+
+/* --- small second line under a label (the institution) --- */
+.r-sublabel {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85em;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* --- simple lists --- */
+.t-list { list-style: none; margin: 0; padding: 0; }
+.t-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid #efe8d6;
+}
+.t-list li:first-child { padding-top: 0; }
+.t-list li:last-child  { border-bottom: none; }
