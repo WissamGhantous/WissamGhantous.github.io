@@ -1,0 +1,181 @@
+/* ===========================================================
+   cozy.css: warm yellow background, doodles and paper card
+   Link it AFTER style.css on any page:
+     <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="cozy.css">
+   =========================================================== */
+
+:root {
+  --butter: #f7e3a1;        /* main background yellow */
+  --butter-deep: #efd27c;   /* soft vignette at the edges */
+  --paper: #fffaf0;         /* content card */
+  --ink: #3b2a1e;           /* body text */
+  --ink-soft: #7a5f4a;      /* secondary text */
+  --accent: #b3542f;        /* links + labels */
+  --rule: #e6d3b3;          /* dividers */
+}
+
+html { background: var(--butter); }
+
+body {
+  background:
+    radial-gradient(ellipse at center, var(--butter) 55%, var(--butter-deep) 100%) fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* --- the two doodles, pinned to the bottom corners, behind the content --- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 12px;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom;
+}
+body::before {               /* dog reading in an armchair: bottom-left */
+  left: 16px;
+  width: 260px;
+  height: 232px;
+  background-image: url("doodle-dog.svg");
+}
+body::after {                /* bookshelf: bottom-right */
+  right: 20px;
+  width: 200px;
+  height: 260px;
+  background-image: url("doodle-shelf.svg");
+}
+
+/* keep page content above the doodles */
+nav, main { position: relative; z-index: 1; }
+
+nav { background: transparent; border-bottom: none; }
+
+/* --- the cream "paper" card that holds the page --- */
+main {
+  background: var(--paper);
+  max-width: 860px;
+  margin: 20px auto 120px;
+  padding: 40px 48px;
+  border-radius: 14px;
+  box-shadow: 0 2px 0 #ead7ad, 0 12px 32px rgba(120, 80, 30, 0.12);
+  box-sizing: border-box;
+}
+
+a { color: var(--accent); }
+
+/* on smaller screens: shrink the doodles and let the card fill the width */
+@media (max-width: 1250px) {
+  body::before { width: 170px; height: 152px; opacity: 0.85; }
+  body::after  { width: 130px; height: 170px; opacity: 0.85; }
+}
+@media (max-width: 700px) {
+  main { margin: 10px 10px 140px; padding: 24px 20px; }
+}
+
+
+/* ===========================================================
+   Research page: two-column sections
+   =========================================================== */
+
+.r-section {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1.5px dashed var(--rule);
+}
+.r-section:first-of-type { border-top: none; padding-top: 4px; }
+
+.r-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.5;
+  align-self: start;
+  position: sticky;           /* label stays visible while you scroll that section */
+  top: 20px;
+}
+
+.r-body > *:first-child { margin-top: 0; }
+
+/* --- book --- */
+.book-entry {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+.book-cover {
+  flex: 0 0 auto;
+  width: 110px;
+  border-radius: 4px 8px 8px 4px;
+  box-shadow: -4px 0 0 #8f5d3d inset, 0 6px 14px rgba(90, 60, 30, 0.25);
+}
+.book-cover-placeholder {     /* shown until you add a real cover image */
+  height: 160px;
+  background: #4f7a6a;
+  color: #fffaf0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+/* --- shared entry styling (book, patent, publications) --- */
+.pub-authors { color: var(--ink-soft); font-size: 0.95em; }
+.pub-title   { font-weight: 600; font-size: 1.05em; margin: 3px 0; }
+.pub-venue   { font-style: italic; color: var(--ink-soft); }
+.pub-links   { margin-top: 6px; }
+.pub-links a {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 10px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.85em;
+  text-decoration: none;
+  background: #fff;
+}
+.pub-links a:hover { border-color: var(--accent); }
+
+/* --- numbered publication list --- */
+.r-body .pub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: pub;
+}
+.r-body .pub-item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f1e6d2;
+  counter-increment: pub;
+}
+.r-body .pub-item:first-child { padding-top: 0; }
+.r-body .pub-item:last-child  { border-bottom: none; }
+.r-body .pub-num::before {
+  content: "[" counter(pub) "]";
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.r-body .figure { margin-top: 24px; }
+.r-body .figure img { max-width: 100%; height: auto; border-radius: 6px; }
+
+/* on phones the two columns stack */
+@media (max-width: 700px) {
+  .r-section { grid-template-columns: 1fr; gap: 12px; }
+  .r-label { position: static; }
+  .book-entry { flex-direction: column; }
+}
